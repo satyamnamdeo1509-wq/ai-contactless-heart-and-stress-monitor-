@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: health
+      POSTGRES_USER: health
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U health -d health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ENVIRONMENT: staging
+      DATABASE_URL: postgresql+psycopg://health:${POSTGRES_PASSWORD}@db:5432/health
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      AUTO_CREATE_TABLES: 'true' # prototype only; use migrations before production
+      MODEL_PATH: artifacts/stress_model.joblib
+      MODEL_METADATA_PATH: artifacts/model_metrics.json
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

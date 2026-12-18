@@ -1,0 +1,180 @@
+{
+  "name": "HRV condition classifier (research prototype)",
+  "version": "0.1.0",
+  "trained_utc": "2026-10-19T11:56:48.441141+00:00",
+  "feature_set": "live5_research",
+  "features": [
+    "MEAN_RR",
+    "SDRR",
+    "RMSSD",
+    "HR",
+    "pNN50"
+  ],
+  "target": "condition",
+  "classes": [
+    "interruption",
+    "no stress",
+    "time pressure"
+  ],
+  "algorithm": "HistGradientBoostingClassifier",
+  "sklearn_version": "1.8.0",
+  "train_rows_total": 369289,
+  "train_rows_fitted": 313895,
+  "train_sha256": "05843125ffefa170ba9d77cd73e6abb6af778bd2afbee8f5aeb950111a9a9233",
+  "test_sha256": "b91fab7bca2fd37781d8c51a84dfd01dafa2348023f4f0d0cd548f1dd0e2507e",
+  "class_counts": {
+    "no stress": 200082,
+    "interruption": 105150,
+    "time pressure": 64057
+  },
+  "validation": {
+    "accuracy": 0.9785355814709175,
+    "balanced_accuracy": 0.9839500583506084,
+    "labels": [
+      "interruption",
+      "no stress",
+      "time pressure"
+    ],
+    "confusion_matrix": [
+      [
+        15614,
+        76,
+        83
+      ],
+      [
+        381,
+        29035,
+        596
+      ],
+      [
+        24,
+        29,
+        9556
+      ]
+    ],
+    "classification_report": {
+      "interruption": {
+        "precision": 0.9747175229415069,
+        "recall": 0.9899194826602422,
+        "f1-score": 0.9822596879718168,
+        "support": 15773.0
+      },
+      "no stress": {
+        "precision": 0.9963967055593685,
+        "recall": 0.9674463547914167,
+        "f1-score": 0.9817081417365432,
+        "support": 30012.0
+      },
+      "time pressure": {
+        "precision": 0.9336590131900342,
+        "recall": 0.9944843376001665,
+        "f1-score": 0.9631122757508567,
+        "support": 9609.0
+      },
+      "accuracy": 0.9785355814709175,
+      "macro avg": {
+        "precision": 0.9682577472303032,
+        "recall": 0.9839500583506084,
+        "f1-score": 0.9756933684864055,
+        "support": 55394.0
+      },
+      "weighted avg": {
+        "precision": 0.9793408469210961,
+        "recall": 0.9785355814709175,
+        "f1-score": 0.9786394314522617,
+        "support": 55394.0
+      }
+    },
+    "rows": 55394
+  },
+  "holdout_test": {
+    "accuracy": 0.9795774133014891,
+    "balanced_accuracy": 0.9851257912937506,
+    "labels": [
+      "interruption",
+      "no stress",
+      "time pressure"
+    ],
+    "confusion_matrix": [
+      [
+        11688,
+        59,
+        35
+      ],
+      [
+        282,
+        21446,
+        430
+      ],
+      [
+        14,
+        18,
+        7061
+      ]
+    ],
+    "classification_report": {
+      "interruption": {
+        "precision": 0.9753004005340454,
+        "recall": 0.9920217280597522,
+        "f1-score": 0.983590002524615,
+        "support": 11782.0
+      },
+      "no stress": {
+        "precision": 0.9964224318171259,
+        "recall": 0.9678671360231068,
+        "f1-score": 0.9819372267118427,
+        "support": 22158.0
+      },
+      "time pressure": {
+        "precision": 0.9382141908052086,
+        "recall": 0.9954885097983928,
+        "f1-score": 0.966003146590054,
+        "support": 7093.0
+      },
+      "accuracy": 0.9795774133014891,
+      "macro avg": {
+        "precision": 0.9699790077187934,
+        "recall": 0.9851257912937506,
+        "f1-score": 0.9771767919421706,
+        "support": 41033.0
+      },
+      "weighted avg": {
+        "precision": 0.980295635675611,
+        "recall": 0.9795774133014891,
+        "f1-score": 0.979657417151787,
+        "support": 41033.0
+      }
+    },
+    "rows": 41033
+  },
+  "feature_importances": {},
+  "research_limitations": [
+    "Target denotes source experiment conditions; not a validated medical stress diagnosis.",
+    "Subject identifiers unavailable; person-independent generalization cannot be assessed.",
+    "Random splits may overestimate real-world accuracy due to correlated windows.",
+    "Class probabilities have not been calibrated and are not clinical confidence scores.",
+    "Webcam-derived HRV features are not validated as equivalent to dataset ECG-based HRV."
+  ],
+  "training_feature_quantiles": {
+    "MEAN_RR": {
+      "p01": 592.49427506,
+      "p99": 1196.5117024183999
+    },
+    "SDRR": {
+      "p01": 36.86676436202593,
+      "p99": 388.87032435948095
+    },
+    "RMSSD": {
+      "p01": 8.217108543244903,
+      "p99": 24.979129032875463
+    },
+    "HR": {
+      "p01": 52.972604443476556,
+      "p99": 104.04660157208319
+    },
+    "pNN50": {
+      "p01": 0.0,
+      "p99": 3.933333333333333
+    }
+  }
+}

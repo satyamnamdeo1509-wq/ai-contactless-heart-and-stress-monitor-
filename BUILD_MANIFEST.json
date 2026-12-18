@@ -1,0 +1,13 @@
+{
+  "project": "PulseLab AI Contactless Heart and Stress Monitor",
+  "build_date": "2026-10-19",
+  "medical_device": false,
+  "training_files": {
+    "train.csv": "232319734 bytes",
+    "test.csv": "25816589 bytes"
+  },
+  "included_model": "artifacts/stress_model.joblib",
+  "tests_passed": 11,
+  "note": "All healthcare outputs are experimental. See docs/MODULE_STATUS.md.",
+  "file_count_in_lite": 50
+}
